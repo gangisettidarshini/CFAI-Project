@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: smart-parking-allocation-system
+    env: python
+    plan: free
+    buildCommand: ""
+    startCommand: "python3 app.py"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9

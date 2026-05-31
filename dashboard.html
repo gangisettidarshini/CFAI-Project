@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Parking | Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Smart Parking Allocation System</p>
+            <h1>Welcome, {{ name }}</h1>
+        </div>
+        <a class="logout" href="/logout">Logout</a>
+    </header>
+
+    <main class="dashboard">
+        <section class="stats">
+            <article><span>{{ total }}</span><small>Total slots</small></article>
+            <article><span>{{ vacant }}</span><small>Vacant</small></article>
+            <article><span>{{ occupied }}</span><small>Occupied</small></article>
+        </section>
+
+        <p class="notice">{{ notice }}</p>
+
+        <section class="section-head">
+            <div>
+                <h2>Available Parking Slots</h2>
+                <p>Choose a vacant slot and enter the vehicle number to reserve.</p>
+            </div>
+            <button type="button" class="secondary" id="refreshTime">Refresh status</button>
+        </section>
+
+        <section class="slot-grid">
+            {{ slot_cards }}
+        </section>
+
+        <section class="section-head">
+            <div>
+                <h2>IoT Sensor Simulation</h2>
+                <p>Update a slot manually to mimic real-time sensor input.</p>
+            </div>
+        </section>
+        <form class="sensor-form" method="post" action="/sensor">
+            <label>Slot ID
+                <input type="number" name="slot_id" min="1" placeholder="Example: 1" required>
+            </label>
+            <label>Status
+                <select name="status">
+                    <option value="vacant">Vacant</option>
+                    <option value="occupied">Occupied</option>
+                </select>
+            </label>
+            <button class="primary">Update sensor</button>
+        </form>
+
+        <section class="section-head">
+            <div>
+                <h2>Your Reservations</h2>
+                <p>Complete payment and track entry or exit activity.</p>
+            </div>
+        </section>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Slot</th>
+                        <th>Vehicle</th>
+                        <th>Level</th>
+                        <th>Payment</th>
+                        <th>Reserved</th>
+                        <th>Payment Action</th>
+                        <th>Vehicle Monitoring</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{ reservation_rows }}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

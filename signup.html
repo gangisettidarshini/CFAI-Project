@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Parking | Signup</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <p class="eyebrow">Urban mobility made simpler</p>
+            <h1>Create your parking account.</h1>
+            <p class="lead">Use the web interface to reserve available parking spaces and manage your vehicle movement with database-backed updates.</p>
+            <div class="feature-grid">
+                <span>SQLite database</span>
+                <span>Python backend</span>
+                <span>Sensor simulation</span>
+                <span>Secure passwords</span>
+            </div>
+        </section>
+        <section class="auth-card">
+            <h2>Signup</h2>
+            <p class="message">{{ message }}</p>
+            <form method="post" action="/signup">
+                <label>Full name
+                    <input type="text" name="name" placeholder="Your name" required>
+                </label>
+                <label>Email
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+                <label>Password
+                    <input type="password" name="password" placeholder="Minimum 6 characters" minlength="6" required>
+                </label>
+                <button class="primary">Create account</button>
+            </form>
+            <p class="switch">Already registered? <a href="/login">Login</a></p>
+        </section>
+    </main>
+</body>
+</html>

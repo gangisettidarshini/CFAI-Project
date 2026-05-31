@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Parking | Login</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <p class="eyebrow">Smart Parking Allocation System</p>
+            <h1>Find and reserve parking faster.</h1>
+            <p class="lead">Check live availability, reserve a slot, record entry and exit, and complete payment from one simple dashboard.</p>
+            <div class="feature-grid">
+                <span>Real-time slots</span>
+                <span>Auto allocation</span>
+                <span>Online payment</span>
+                <span>Entry monitoring</span>
+            </div>
+        </section>
+        <section class="auth-card">
+            <h2>Login</h2>
+            <p class="message">{{ message }}</p>
+            <form method="post" action="/login">
+                <label>Email
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+                <label>Password
+                    <input type="password" name="password" placeholder="Minimum 6 characters" required>
+                </label>
+                <button class="primary">Login</button>
+            </form>
+            <p class="switch">New user? <a href="/signup">Create an account</a></p>
+        </section>
+    </main>
+</body>
+</html>
